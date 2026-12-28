@@ -26,7 +26,21 @@ jobs:
         uses: hashicorp/setup-packer@v3
 
       - name: Lint HCL
-        run: packer fmt -check .
+        run: packer fmt -check packer
+
+      - name: Validate template
+        run: |
+          packer init packer
+          packer validate -var iso=/etc/hostname -var kickstart="$PWD/examples/cloud-ks.cfg" \
+            -var output_directory=/tmp/out -var install_log=/tmp/install.log packer
+
+      - name: Lint shell scripts
+        run: shellcheck entrypoint.sh
+
+      - name: Validate kickstart examples
+        run: |
+          pipx install pykickstart
+          for file in examples/*.cfg; do ksvalidator -v RHEL10 "$file"; done
 
   publish:
     if: github.ref_type == 'tag'

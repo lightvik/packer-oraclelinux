@@ -1,11 +1,13 @@
 FROM oraclelinux:10-slim
 
-ARG PACKER_VERSION=1.15.3
+ARG PACKER_VERSION=1.16.3
 
 # hadolint ignore=DL3041
 RUN microdnf install -y \
     curl \
     unzip \
+    findutils \
+    procps-ng \
     qemu-kvm \
     qemu-img \
     xorriso \
@@ -20,8 +22,8 @@ RUN curl -fsSL "https://releases.hashicorp.com/packer/${PACKER_VERSION}/packer_$
 WORKDIR /workspace
 
 # Скачиваем плагины заранее, чтобы образ был самодостаточным
-COPY plugins.pkr.hcl /workspace/
-RUN packer init /workspace/plugins.pkr.hcl
+COPY packer/ /opt/packer-oraclelinux/
+RUN packer init /opt/packer-oraclelinux
 
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
