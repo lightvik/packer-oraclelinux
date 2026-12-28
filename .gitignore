@@ -1,4 +1,6 @@
 output/
+# в kickstart могут быть пароли, примеры лежат в examples/
+/ks.cfg
 *.iso
 packer_cache/
 crash.log
