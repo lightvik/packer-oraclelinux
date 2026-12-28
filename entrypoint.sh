@@ -9,8 +9,10 @@ step() { echo; echo "==> $*"; }
 
 usage() {
   cat >&2 <<'EOF'
-Ставит Oracle Linux по ks.cfg из рабочего каталога, результат в output/oraclelinux.qcow2.
-Аргументов нет: один образ подходит для BIOS и UEFI, если это предусмотрено в ks.cfg.
+Без аргументов: ставит Oracle Linux по ks.cfg из рабочего каталога, результат в output/oraclelinux.qcow2.
+Один образ подходит для BIOS и UEFI, если это предусмотрено в ks.cfg.
+
+  check [образ]   по желанию: проверить готовый образ в BIOS, UEFI и с Secure Boot
 
 Переменные окружения:
   ISO          установочный ISO (по умолчанию самый новый OracleLinux-*-x86_64-dvd.iso)
@@ -48,6 +50,9 @@ cleanup() {
 
 # ── параметры ─────────────────────────────────────────────────────────────────
 
+if [[ "${1:-}" == check && $# -le 2 ]]; then
+  exec /check.sh "${2:-output/oraclelinux.qcow2}"
+fi
 [[ $# -eq 0 ]] || usage
 [[ -f ks.cfg ]] || die "ks.cfg не найден, примеры в examples/"
 

@@ -25,7 +25,7 @@ WORKDIR /workspace
 COPY packer/ /opt/packer-oraclelinux/
 RUN packer init /opt/packer-oraclelinux
 
-COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+COPY entrypoint.sh check.sh /
+RUN chmod +x /entrypoint.sh /check.sh
 
 ENTRYPOINT ["/entrypoint.sh"]

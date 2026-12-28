@@ -35,7 +35,7 @@ jobs:
             -var output_directory=/tmp/out -var install_log=/tmp/install.log packer
 
       - name: Lint shell scripts
-        run: shellcheck entrypoint.sh
+        run: shellcheck entrypoint.sh check.sh
 
       - name: Validate kickstart examples
         run: |

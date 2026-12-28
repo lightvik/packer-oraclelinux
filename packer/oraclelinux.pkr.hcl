@@ -41,11 +41,12 @@ source "qemu" "oraclelinux" {
   ]
 
   # Меню ISO: пункт «Install», правка строки ядра, запуск.
+  # inst.nosave: ks.cfg и журналы установщика не остаются в образе.
   # Последняя консоль основная: в неё установщик пишет ход установки, а entrypoint.sh его читает
   boot_wait = "5s"
   boot_command = [
     "<up>e<down><down><end>",
-    " inst.ks=http://{{ .HTTPIP }}:{{ .HTTPPort }}/ks.cfg inst.cmdline console=tty0 console=ttyS0,115200n8",
+    " inst.ks=http://{{ .HTTPIP }}:{{ .HTTPPort }}/ks.cfg inst.cmdline inst.nosave=all console=tty0 console=ttyS0,115200n8",
     "<leftCtrlOn>x<leftCtrlOff>",
   ]
 }
